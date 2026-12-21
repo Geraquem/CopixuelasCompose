@@ -1,0 +1,6 @@
+package com.mmfsin.copixuelascompose.presentation.core.navigation
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+object Menu
