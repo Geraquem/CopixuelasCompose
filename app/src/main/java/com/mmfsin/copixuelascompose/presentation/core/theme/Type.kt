@@ -8,9 +8,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.mmfsin.copixuelascompose.R
 
-//val roboto = FontFamily(Font(R.font.roboto_regular, weight = FontWeight.Normal))
-//val typewriter = FontFamily(Font(R.font.x_typewriter, weight = FontWeight.Normal))
-//val slemans = FontFamily(Font(R.font.slemans, weight = FontWeight.Normal))
+val avqp_font = FontFamily(Font(R.font.avqp_font, weight = FontWeight.Normal))
+val boring_party = FontFamily(Font(R.font.boring_party, weight = FontWeight.Normal))
+val moneda_font = FontFamily(Font(R.font.moneda_font, weight = FontWeight.Normal))
+val maletin_font = FontFamily(Font(R.font.maletin_font, weight = FontWeight.Normal))
+val pixel_font = FontFamily(Font(R.font.pixel_font, weight = FontWeight.Normal))
+val qprefieres_font = FontFamily(Font(R.font.qprefieres_font, weight = FontWeight.Normal))
 
 // Set of Material typography styles to start with
 val Typography = Typography(

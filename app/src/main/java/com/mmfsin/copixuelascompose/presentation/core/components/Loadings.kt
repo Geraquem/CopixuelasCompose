@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,21 +18,10 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import com.airbnb.lottie.LottieProperty
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.LottieConstants
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
-import com.airbnb.lottie.compose.rememberLottieDynamicProperties
-import com.airbnb.lottie.compose.rememberLottieDynamicProperty
 import com.mmfsin.copixuelascompose.R
-import com.mmfsin.copixuelascompose.presentation.core.components.SmallText
-import com.mmfsin.copixuelascompose.presentation.core.components.SpacerLarge
 import com.mmfsin.copixuelascompose.presentation.core.theme.BackgroundBlack
 import com.mmfsin.copixuelascompose.presentation.core.theme.BlueMedium
 import com.mmfsin.copixuelascompose.presentation.core.theme.White
@@ -55,7 +43,6 @@ fun LoadingFullScreen() {
                 )
                 .background(BackgroundBlack)
         )
-        LoadingLottie()
     }
 }
 
@@ -101,38 +88,5 @@ fun LoadingDialog(text: Int? = null) {
                 }
             }
         }
-    }
-}
-
-@Preview
-@Composable
-fun LoadingLottie(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        val composition by rememberLottieComposition(
-            LottieCompositionSpec.RawRes(R.raw.lottie_waiting)
-        )
-
-        val progress by animateLottieCompositionAsState(
-            composition,
-            iterations = LottieConstants.IterateForever
-        )
-
-        val dynamicProperties = rememberLottieDynamicProperties(
-            rememberLottieDynamicProperty(
-                property = LottieProperty.COLOR,
-                value = Color.White.toArgb(),
-                keyPath = arrayOf("**")
-            )
-        )
-
-        LottieAnimation(
-            composition = composition,
-            progress = { progress },
-            dynamicProperties = dynamicProperties,
-            modifier = Modifier.size(140.dp)
-        )
     }
 }

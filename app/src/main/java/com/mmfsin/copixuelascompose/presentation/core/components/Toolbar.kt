@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.mmfsin.copixuelascompose.R
@@ -27,7 +28,6 @@ import com.mmfsin.copixuelascompose.presentation.core.theme.BackgroundBlack
 import com.mmfsin.copixuelascompose.presentation.core.theme.BackgroundBlackSoft
 import com.mmfsin.copixuelascompose.presentation.core.theme.Black
 import com.mmfsin.copixuelascompose.presentation.core.theme.White
-import com.mmfsin.copixuelascompose.presentation.core.theme.typewriter
 
 @Preview
 @Composable
@@ -51,7 +51,7 @@ fun MainToolbar() {
                     text = R.string.app_name,
                     color = Black,
                     allCaps = true,
-                    fontFamily = typewriter,
+                    fontFamily = FontFamily.SansSerif,
                     fontSize = 20.sp
                 )
             }

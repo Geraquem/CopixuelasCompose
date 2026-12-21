@@ -17,17 +17,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mmfsin.copixuelascompose.R
-import com.mmfsin.copixuelascompose.presentation.core.components.MediumText
-import com.mmfsin.copixuelascompose.presentation.core.components.SpacerSmall
 import com.mmfsin.copixuelascompose.presentation.core.theme.Black
 import com.mmfsin.copixuelascompose.presentation.core.theme.GrayMedium
 import com.mmfsin.copixuelascompose.presentation.core.theme.OrangeMedium
 import com.mmfsin.copixuelascompose.presentation.core.theme.White
-import com.mmfsin.copixuelascompose.presentation.core.theme.roboto
 
 @Preview
 @Composable
@@ -75,7 +73,7 @@ fun ButtonCustom(
             text = text,
             color = textColor,
             modifier = textModifier.padding(vertical = 4.dp),
-            fontFamily = roboto,
+            fontFamily = FontFamily.SansSerif,
             allCaps = true,
             fontWeight = FontWeight.SemiBold
         )
@@ -110,7 +108,7 @@ fun ButtonCustomIcon(
             text = text,
             color = textColor,
             modifier = textModifier.padding(vertical = 4.dp),
-            fontFamily = roboto,
+            fontFamily = FontFamily.SansSerif,
             allCaps = true
         )
     }
@@ -136,7 +134,7 @@ fun OutlinedButtonCustom(
             text = text,
             color = textColor,
             modifier = textModifier.padding(vertical = 4.dp),
-            fontFamily = roboto,
+            fontFamily = FontFamily.SansSerif,
             allCaps = true
         )
     }

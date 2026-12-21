@@ -32,7 +32,7 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun CopixuelasTheme(
+fun CopixuelasComposeTheme(
 //    darkTheme: Boolean = isSystemInDarkTheme(),
     darkTheme: Boolean = false,
     // Dynamic color is available on Android 12+

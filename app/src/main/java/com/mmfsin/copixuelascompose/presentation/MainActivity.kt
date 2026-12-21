@@ -11,7 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.mmfsin.copixuelascompose.ui.theme.CopixuelasComposeTheme
+import com.mmfsin.copixuelascompose.presentation.core.theme.CopixuelasComposeTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
