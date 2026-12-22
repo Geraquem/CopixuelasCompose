@@ -21,18 +21,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmfsin.copixuelascompose.R
 import com.mmfsin.copixuelascompose.domain.models.GameMode
 import com.mmfsin.copixuelascompose.presentation.core.components.BigText
 import com.mmfsin.copixuelascompose.presentation.core.components.CustomToolbar
+import com.mmfsin.copixuelascompose.presentation.core.components.MediumText
+import com.mmfsin.copixuelascompose.presentation.core.components.SpacerCustom
+import com.mmfsin.copixuelascompose.presentation.core.components.SpacerLarge
+import com.mmfsin.copixuelascompose.presentation.core.components.SpacerMedium
 import com.mmfsin.copixuelascompose.presentation.core.theme.White
 import com.mmfsin.copixuelascompose.presentation.core.theme.avqpColor
 import com.mmfsin.copixuelascompose.presentation.core.theme.avqpColorDark
 import com.mmfsin.copixuelascompose.presentation.core.theme.avqp_font
+import com.mmfsin.copixuelascompose.presentation.core.theme.maletin_font
 import com.mmfsin.copixuelascompose.presentation.menu.components.InstructionsDialog
 import com.mmfsin.copixuelascompose.utils.AnimateY
 
@@ -41,7 +48,13 @@ import com.mmfsin.copixuelascompose.utils.AnimateY
 fun AvqpScreenPV() {
     AvqpContent(
         uiStates = AvqpStates(
-
+            actualData = null,
+            //            actualData = AvqpData(
+            //            topText = R.string.avqp_text_37,
+            //                mainText = R.string.avqp_text_38,
+            //                bottomText = R.string.avqp_text_26,
+            //                isRule = true
+            //            )
         ),
         {}, {}, {}
     )
@@ -126,11 +139,55 @@ fun AvqpContent(
                             .background(avqpColor, RoundedCornerShape(12.dp)),
                         contentAlignment = Alignment.Center
                     ) {
-                        BigText(
-                            text = "Buenos días por la mañana",
-                            fontFamily = avqp_font,
-                            color = White
-                        )
+                        if (uiStates.actualData == null) {
+                           InitialText()
+                        } else {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 24.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                if (uiStates.actualData.isRule) {
+                                    BigText(
+                                        text = R.string.avqp_rule,
+                                        fontFamily = maletin_font,
+                                        fontSize = 40.sp,
+                                        allCaps = true,
+                                        gravity = TextAlign.Center,
+                                        color = White
+                                    )
+                                    SpacerMedium()
+                                }
+
+                                uiStates.actualData.topText?.let {
+                                    BigText(
+                                        text = it,
+                                        fontFamily = avqp_font,
+                                        fontSize = 30.sp,
+                                        gravity = TextAlign.Center,
+                                        color = White
+                                    )
+                                    SpacerMedium()
+                                }
+
+                                BigText(
+                                    text = uiStates.actualData.mainText,
+                                    gravity = TextAlign.Center,
+                                    color = White
+                                )
+
+                                uiStates.actualData.bottomText?.let {
+                                    SpacerCustom(32.dp)
+                                    MediumText(
+                                        text = it,
+                                        gravity = TextAlign.Center,
+                                        color = White,
+                                        allCaps = true,
+                                        fontFamily = avqp_font,
+                                        modifier = Modifier.alpha(0.5f)
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -143,6 +200,41 @@ fun AvqpContent(
             showButtons = false,
             dismiss = { updateShowInstructions(false) },
             play = {}
+        )
+    }
+}
+
+@Composable
+fun InitialText() {
+    Column(
+        modifier = Modifier.padding(horizontal = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        MediumText(
+            text = R.string.avqp_initial_1,
+            fontFamily = avqp_font,
+            allCaps = true,
+            gravity = TextAlign.Center,
+            color = White
+        )
+        SpacerMedium()
+        MediumText(
+            text = R.string.avqp_initial_2,
+            fontFamily = avqp_font,
+            allCaps = true,
+            gravity = TextAlign.Center,
+            color = White
+        )
+
+        SpacerLarge()
+
+        BigText(
+            text = R.string.avqp_initial_3,
+            fontFamily = maletin_font,
+            fontSize = 30.sp,
+            allCaps = true,
+            gravity = TextAlign.Center,
+            color = White
         )
     }
 }
