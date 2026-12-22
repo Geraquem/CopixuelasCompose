@@ -2,6 +2,7 @@ package com.mmfsin.copixuelascompose.presentation.menu
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,14 +26,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mmfsin.copixuelascompose.domain.models.GameMode
 import com.mmfsin.copixuelascompose.domain.models.GameMode.Companion.getGameModes
-import com.mmfsin.copixuelascompose.domain.models.GameModeData
 import com.mmfsin.copixuelascompose.presentation.core.components.MediumText
 import com.mmfsin.copixuelascompose.presentation.core.components.MenuToolbar
 import com.mmfsin.copixuelascompose.presentation.core.components.SpacerSmall
 import com.mmfsin.copixuelascompose.presentation.core.theme.GreenLight
 import com.mmfsin.copixuelascompose.presentation.core.theme.White
 import com.mmfsin.copixuelascompose.presentation.core.theme.avqp_font
+import com.mmfsin.copixuelascompose.presentation.menu.components.InstructionsDialog
 
 @Preview
 @Composable
@@ -41,6 +43,7 @@ fun MenuScreenPV() {
         uiStates = MenuStates(
             gameModes = getGameModes()
         ),
+        {}
         )
 }
 
@@ -49,14 +52,15 @@ fun MenuScreen(viewModel: MenuViewModel = hiltViewModel()) {
     val uiStates by viewModel.uiState.collectAsStateWithLifecycle()
 
     MenuContent(
-        uiStates = uiStates
+        uiStates = uiStates,
+        updateGameModeClicked = { viewModel.updateGameModeClicked(it) }
     )
 }
 
 @Composable
 fun MenuContent(
     uiStates: MenuStates,
-
+    updateGameModeClicked: (GameMode?) -> Unit
     ) {
     Scaffold(
         topBar = { MenuToolbar(uiStates.randomQuote) }
@@ -71,14 +75,30 @@ fun MenuContent(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            items(uiStates.gameModes) { item -> GameModeItem(item) }
+            items(uiStates.gameModes) { item ->
+                GameModeItem(
+                    item,
+                    onGameModeClick = { updateGameModeClicked(item) })
+            }
         }
+    }
+
+    if (uiStates.gameModeClicked != null) {
+        InstructionsDialog(
+            gameMode = uiStates.gameModeClicked,
+            dismiss = { updateGameModeClicked(null) },
+            play = {}
+        )
     }
 }
 
 @Composable
-fun GameModeItem(gameMode: GameModeData) {
+fun GameModeItem(
+    gameMode: GameMode,
+    onGameModeClick: () -> Unit
+) {
     Column(
+        modifier = Modifier.clickable(onClick = { onGameModeClick() }),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Image(

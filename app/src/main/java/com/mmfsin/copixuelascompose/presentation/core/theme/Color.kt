@@ -53,3 +53,25 @@ val Background = Color(0xFFEDEDED)
 val BackgroundBlack = Color(0xFF353741)
 val BackgroundBlackSoft = Color(0xFF4C4F5C)
 val BackgroundLogo = Color(0xFF72737A)
+
+/** MODES */
+val avqpColor = Color(0xFFB87979)
+val avqpColorDark = Color(0xFFA16B6B)
+
+val coinColor = Color(0xFF85B1DF)
+val coinColorDark = Color(0xFF698CB1)
+
+val ratherColor = Color(0xFFB1C3B4)
+val ratherColorDark = Color(0xFF869388)
+
+val pointingColor = Color(0xFFFFCDA1)
+val pointingColorDark = Color(0xFFD5A276)
+
+val bottleColor = Color(0xFFFAE1FB)
+val bottleColorDark = Color(0xFFAD7AA6)
+
+val suitcaseColor = Color(0xFFFFEECD)
+val suitcaseColorDark = Color(0xFFC5AD80)
+
+val mimicColor = Color(0xFF95CCB2)
+val mimicColorDark = Color(0xFF65937D)

@@ -1,5 +1,6 @@
 package com.mmfsin.copixuelascompose.presentation.menu
 
+import com.mmfsin.copixuelascompose.domain.models.GameMode
 import com.mmfsin.copixuelascompose.domain.usecases.GetGameModesUseCase
 import com.mmfsin.copixuelascompose.domain.usecases.GetRandomQuoteUseCase
 import com.mmfsin.copixuelascompose.presentation.core.base.BaseViewModel
@@ -33,4 +34,6 @@ class MenuViewModel @Inject constructor(
             {},
         )
     }
+
+    fun updateGameModeClicked(gameMode: GameMode?) = _uiState.update { it.copy(gameModeClicked = gameMode) }
 }
