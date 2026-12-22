@@ -7,7 +7,7 @@ data class CoinStates(
 
     val position: Int = -1,
     val data: List<String> = emptyList(),
-    val actualData: String? = null,
+    val actualData: String = "",
 
     val enableClick: Boolean = false,
     val positionCard: Float = 0f,

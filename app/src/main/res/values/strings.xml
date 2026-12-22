@@ -249,4 +249,10 @@
     <string name="avqp_text_196">NOTICIÓN</string>
     <string name="avqp_text_197">A partir de ahora debes fingir que la persona de tu izquierda y tú sois pareja</string>
 
+    <!-- COIN -->
+    <string name="coin_question_is">La pregunta es:</string>
+    <string name="coin_text_button_1">Primero pulsa &lt;b&gt;continuar&lt;/b&gt;</string>
+    <string name="coin_text_button_2">Luego dale el móvil a esa persona</string>
+    <string name="coin_button_text">Continuar</string>
+
 </resources>
