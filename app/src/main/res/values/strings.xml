@@ -1,9 +1,28 @@
 <resources>
-    <string name="app_name">CopixuelasCompose</string>
+    <string name="app_name">Copixuelas</string>
 
     <!-- ERROR -->
     <string name="error_title">Ha ocurrido un problema</string>
     <string name="error_description">Inténtalo de nuevo más tarde</string>
     <string name="error_btn">Aceptar</string>
+
+    <!-- TOP FUNNY QUOTE -->
+    <string name="quote_1">Que yo no me juro, te lo drogo</string>
+    <string name="quote_2">Lee, hay que ampliar ese vodkabulario</string>
+    <string name="quote_3">La copa con tres hielos es jugar en modo fácil</string>
+    <string name="quote_4">No bebas para mañana lo que puedes beber hoy</string>
+    <string name="quote_5">El amor puede esperar\nLa cerveza no, que se calienta</string>
+    <string name="quote_6">El agua para los débiles</string>
+    <string name="quote_7">A la resaca se la vence volviendo a empezar</string>
+    <string name="quote_8">La resaca es como las agujetas\nNo se valora hasta el día siguiente</string>
+    
+    <!-- Menu -->
+    <string name="mode_avqp">A ver qué pasa</string>
+    <string name="mode_moneda">La moneda</string>
+    <string name="mode_qprefieres">Qué prefieres</string>
+    <string name="mode_pointing">La señalación</string>
+    <string name="mode_botella">La botella</string>
+    <string name="mode_maletin">El maletín</string>
+    <string name="mode_mimica">Mímica</string>
 
 </resources>

@@ -6,6 +6,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -22,41 +24,53 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mmfsin.copixuelascompose.R
 import com.mmfsin.copixuelascompose.presentation.core.theme.BackgroundBlack
 import com.mmfsin.copixuelascompose.presentation.core.theme.BackgroundBlackSoft
 import com.mmfsin.copixuelascompose.presentation.core.theme.Black
+import com.mmfsin.copixuelascompose.presentation.core.theme.GreenMedium
 import com.mmfsin.copixuelascompose.presentation.core.theme.White
+import com.mmfsin.copixuelascompose.presentation.core.theme.avqp_font
+import com.mmfsin.copixuelascompose.presentation.core.theme.boring_party
 
 @Preview
 @Composable
 fun CustomToolbarPV() {
     Column {
-        MainToolbar()
+        MenuToolbar(R.string.error_btn)
         SpacerSmall()
         CustomToolbar({}, {}, {}, {})
     }
 }
 
 @Composable
-fun MainToolbar() {
+fun MenuToolbar(randomText: Int) {
     TopAppBar(
         title = {
-            Row(
-                modifier = Modifier.background(White),
-                verticalAlignment = Alignment.CenterVertically
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 MediumText(
                     text = R.string.app_name,
                     color = Black,
                     allCaps = true,
-                    fontFamily = FontFamily.SansSerif,
-                    fontSize = 20.sp
+                    fontFamily = boring_party,
+                    fontSize = 64.sp
+                )
+
+                SpacerSmall()
+
+                SmallText(
+                    text = randomText,
+                    allCaps = true,
+                    fontFamily = avqp_font,
                 )
             }
         },
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = White),
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = GreenMedium),
     )
 }
 
