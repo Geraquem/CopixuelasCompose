@@ -9,6 +9,6 @@ data class AvqpStates(
     val data: List<AvqpData> = emptyList(),
     val actualData: AvqpData? = null,
 
-    val enableClick: Boolean = true,
+    val enableClick: Boolean = false,
     val positionCard: Float = 0f,
 )

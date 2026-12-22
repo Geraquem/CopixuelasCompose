@@ -5,5 +5,5 @@ import com.mmfsin.copixuelascompose.domain.models.getAVQPData
 import javax.inject.Inject
 
 class GetAvqpDataUseCase @Inject constructor() {
-    operator fun invoke(): List<AvqpData> = getAVQPData()
+    operator fun invoke(): List<AvqpData> = getAVQPData().shuffled()
 }

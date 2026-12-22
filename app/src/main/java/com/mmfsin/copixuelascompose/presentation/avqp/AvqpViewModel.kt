@@ -24,7 +24,14 @@ class AvqpViewModel @Inject constructor(
     private fun getAvqpData() {
         executeUseCase(
             { getAvqpDataUseCase() },
-            { data -> _uiState.update { it.copy(data = data) } },
+            { data ->
+                _uiState.update {
+                    it.copy(
+                        data = data,
+                        enableClick = true
+                    )
+                }
+            },
             {},
         )
     }
@@ -41,12 +48,19 @@ class AvqpViewModel @Inject constructor(
                 )
             }
             delay(200.milliseconds)
-            _uiState.update {
-                it.copy(
-                    actualData = states.data[newPos],
-                    positionCard = 0f
-                )
+
+            if (newPos >= states.data.size) {
+                _uiState.update {
+                    it.copy(
+                        position = 0,
+                        actualData = states.data[0]
+                    )
+                }
+            } else {
+                _uiState.update { it.copy(actualData = states.data[newPos]) }
             }
+
+            _uiState.update { it.copy(positionCard = 0f) }
             delay(500.milliseconds)
             _uiState.update { it.copy(enableClick = true) }
         }

@@ -162,6 +162,7 @@ fun AvqpContent(
                                     BigText(
                                         text = it,
                                         fontFamily = avqp_font,
+                                        allCaps = true,
                                         fontSize = 30.sp,
                                         gravity = TextAlign.Center,
                                         color = White
@@ -182,6 +183,7 @@ fun AvqpContent(
                                         gravity = TextAlign.Center,
                                         color = White,
                                         allCaps = true,
+                                        fontSize = 18.sp,
                                         fontFamily = avqp_font,
                                         modifier = Modifier.alpha(0.5f)
                                     )
