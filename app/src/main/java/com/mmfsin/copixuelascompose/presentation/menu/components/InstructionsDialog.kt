@@ -40,13 +40,14 @@ import com.mmfsin.copixuelascompose.presentation.core.theme.avqp_font
 fun InstructionsDialogPV() {
     DialogContent(
         GameMode.AVQP,
+        showButtons = false,
         {}, {}
     )
 }
 
 @Composable
 fun InstructionsDialog(
-    gameMode: GameMode,
+    gameMode: GameMode, showButtons: Boolean,
     dismiss: () -> Unit,
     play: () -> Unit
 ) {
@@ -54,13 +55,13 @@ fun InstructionsDialog(
         onDismissRequest = { dismiss() },
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
-        DialogContent(gameMode, dismiss, play)
+        DialogContent(gameMode, showButtons, dismiss, play)
     }
 }
 
 @Composable
 fun DialogContent(
-    gameMode: GameMode,
+    gameMode: GameMode, showButtons: Boolean,
     dismiss: () -> Unit,
     play: () -> Unit
 ) {
@@ -120,21 +121,30 @@ fun DialogContent(
                 modifier = Modifier.align(Alignment.End),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                TextButton(onClick = { dismiss() }) {
-                    MediumText(
-                        text = R.string.instr_button_cancel,
-                        allCaps = true
+                if (showButtons) {
+                    TextButton(onClick = { dismiss() }) {
+                        MediumText(
+                            text = R.string.instr_button_cancel,
+                            allCaps = true
+                        )
+                    }
+
+                    SpacerSmall(horizontal = true)
+
+                    ButtonCustom(
+                        onClick = { play() },
+                        text = R.string.instr_button_play,
+                        textModifier = Modifier.padding(horizontal = 24.dp),
+                        color = GrayMedium
                     )
+                } else {
+                    TextButton(onClick = { dismiss() }) {
+                        MediumText(
+                            text = R.string.instr_button_close,
+                            allCaps = true
+                        )
+                    }
                 }
-
-                SpacerSmall(horizontal = true)
-
-                ButtonCustom(
-                    onClick = { play() },
-                    text = R.string.instr_button_play,
-                    textModifier = Modifier.padding(horizontal = 24.dp),
-                    color = GrayMedium
-                )
             }
         }
     }

@@ -97,6 +97,7 @@ fun MenuContent(
     if (uiStates.gameModeClicked != null) {
         InstructionsDialog(
             gameMode = uiStates.gameModeClicked,
+            showButtons = true,
             dismiss = { updateGameModeClicked(null) },
             play = { navigateToGameMode(uiStates.gameModeClicked) }
         )

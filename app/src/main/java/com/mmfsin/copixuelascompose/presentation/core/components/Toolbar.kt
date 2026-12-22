@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalMaterial3Api::class)
-
 package com.mmfsin.copixuelascompose.presentation.core.components
 
 import androidx.compose.foundation.layout.Column
@@ -15,6 +13,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -25,6 +24,7 @@ import com.mmfsin.copixuelascompose.domain.models.GameMode
 import com.mmfsin.copixuelascompose.presentation.core.theme.Black
 import com.mmfsin.copixuelascompose.presentation.core.theme.GreenMedium
 import com.mmfsin.copixuelascompose.presentation.core.theme.White
+import com.mmfsin.copixuelascompose.presentation.core.theme.avqpColor
 import com.mmfsin.copixuelascompose.presentation.core.theme.avqp_font
 import com.mmfsin.copixuelascompose.presentation.core.theme.boring_party
 
@@ -34,7 +34,7 @@ fun CustomToolbarPV() {
     Column {
         MenuToolbar(R.string.error_btn)
         SpacerSmall()
-        CustomToolbar(gameMode = GameMode.AVQP, {}, {})
+        CustomToolbar(gameMode = GameMode.AVQP, avqpColor, {}, {})
     }
 }
 
@@ -71,6 +71,7 @@ fun MenuToolbar(randomText: Int) {
 @Composable
 fun CustomToolbar(
     gameMode: GameMode,
+    color: Color,
     goBack: () -> Unit,
     openInstructions: () -> Unit,
 ) {
@@ -101,6 +102,6 @@ fun CustomToolbar(
                 }
             }
         },
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = gameMode.colorDark),
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = color),
     )
 }

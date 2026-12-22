@@ -28,6 +28,7 @@
     <!-- INSTRUCTIONS -->
     <string name="instr_how_to_play">¿Cómo se juega?</string>
     <string name="instr_button_cancel">Cancelar</string>
+    <string name="instr_button_close">Cerrar</string>
     <string name="instr_button_play">Jugar</string>
 
     <string name="instr_avqp_1">Esto es muy fácil.</string>
