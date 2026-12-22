@@ -30,7 +30,13 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmfsin.copixuelascompose.domain.models.GameMode
 import com.mmfsin.copixuelascompose.domain.models.GameMode.AVQP
+import com.mmfsin.copixuelascompose.domain.models.GameMode.BOTTLE
+import com.mmfsin.copixuelascompose.domain.models.GameMode.COIN
 import com.mmfsin.copixuelascompose.domain.models.GameMode.Companion.getGameModes
+import com.mmfsin.copixuelascompose.domain.models.GameMode.MIMIC
+import com.mmfsin.copixuelascompose.domain.models.GameMode.POINTING
+import com.mmfsin.copixuelascompose.domain.models.GameMode.RATHER
+import com.mmfsin.copixuelascompose.domain.models.GameMode.SUITCASE
 import com.mmfsin.copixuelascompose.presentation.core.components.MediumText
 import com.mmfsin.copixuelascompose.presentation.core.components.MenuToolbar
 import com.mmfsin.copixuelascompose.presentation.core.components.SpacerSmall
@@ -39,6 +45,12 @@ import com.mmfsin.copixuelascompose.presentation.core.theme.White
 import com.mmfsin.copixuelascompose.presentation.core.theme.avqp_font
 import com.mmfsin.copixuelascompose.presentation.menu.components.InstructionsDialog
 import com.mmfsin.copixuelascompose.utils.NAV_AVQP
+import com.mmfsin.copixuelascompose.utils.NAV_BOTTLE
+import com.mmfsin.copixuelascompose.utils.NAV_COIN
+import com.mmfsin.copixuelascompose.utils.NAV_MIMIC
+import com.mmfsin.copixuelascompose.utils.NAV_POINTING
+import com.mmfsin.copixuelascompose.utils.NAV_RATHER
+import com.mmfsin.copixuelascompose.utils.NAV_SUITCASE
 import com.mmfsin.copixuelascompose.utils.openBedRockActivity
 
 @Preview
@@ -58,7 +70,7 @@ fun MenuScreen(viewModel: MenuViewModel = hiltViewModel()) {
     val context = LocalContext.current
 
     /*****************************************************************************************/
-    context.navigateTo(AVQP)
+    context.navigateTo(COIN)
     /*****************************************************************************************/
 
     MenuContent(
@@ -143,7 +155,12 @@ fun GameModeItem(
 private fun Context.navigateTo(mode: GameMode) {
     val navGraph = when (mode) {
         AVQP -> NAV_AVQP
-        else -> ""
+        COIN -> NAV_COIN
+        POINTING -> NAV_POINTING
+        RATHER -> NAV_RATHER
+        BOTTLE -> NAV_BOTTLE
+        MIMIC -> NAV_MIMIC
+        SUITCASE -> NAV_SUITCASE
     }
     openBedRockActivity(navGraph)
 }

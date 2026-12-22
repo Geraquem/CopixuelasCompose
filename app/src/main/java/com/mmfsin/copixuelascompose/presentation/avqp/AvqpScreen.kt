@@ -183,7 +183,7 @@ fun AvqpContent(
                                         gravity = TextAlign.Center,
                                         color = White,
                                         allCaps = true,
-                                        fontSize = 18.sp,
+                                        fontSize = 18.sp  ,
                                         fontFamily = avqp_font,
                                         modifier = Modifier.alpha(0.5f)
                                     )
@@ -219,14 +219,6 @@ fun InitialText() {
             gravity = TextAlign.Center,
             color = White
         )
-        SpacerMedium()
-        MediumText(
-            text = R.string.avqp_initial_2,
-            fontFamily = avqp_font,
-            allCaps = true,
-            gravity = TextAlign.Center,
-            color = White
-        )
 
         SpacerLarge()
 
@@ -234,6 +226,16 @@ fun InitialText() {
             text = R.string.avqp_initial_3,
             fontFamily = maletin_font,
             fontSize = 30.sp,
+            allCaps = true,
+            gravity = TextAlign.Center,
+            color = White
+        )
+
+        SpacerLarge()
+
+        MediumText(
+            text = R.string.avqp_initial_2,
+            fontFamily = avqp_font,
             allCaps = true,
             gravity = TextAlign.Center,
             color = White

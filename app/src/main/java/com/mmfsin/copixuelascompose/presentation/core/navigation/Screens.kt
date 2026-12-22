@@ -7,3 +7,6 @@ object Menu
 
 @Serializable
 object Avqp
+
+@Serializable
+object Coin
