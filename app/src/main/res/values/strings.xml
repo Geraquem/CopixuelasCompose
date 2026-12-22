@@ -44,4 +44,11 @@
     <string name="instr_maletin">Una persona pone el dinero en un maletín <b>sin que nadie le vea</b>.\n\nDespués los cierra y le dice al resto dónde ha guardado el dinero <b><u>pudiendo mentir</u></b>.\n\nSi se acierta dónde está guardado el dinero, <b>ganáis</b>.\n\nSi se falla, hay castigo.</string>
     <string name="instr_mimica">Mantén pulsado la tarjeta para leer la frase.\n\nDespués pulsa el botón <b>empezar</b> y representa mediante mímica, <b>sin hablar ni hacer ruidos</b>, la frase que has leído.\n\nTienes <b>un minuto</b>, si el resto de personas adivinan la frase antes de que se acabe el tiempo, ganáis.\n\nSi falláis, todo el mundo recibe un castigo.</string>
 
+
+    <!-- AVQP DATA -->
+    <string name="avqp_first">Pulsa para comenzar</string>
+    <string name="avqp_rule">Regla</string>
+    <string name="avqp_text_1">                second = "Elige a una persona\n\nTodo el mundo tiene que ignorarla hasta que se acabe su copa"
+</string>
+
 </resources>

@@ -57,6 +57,10 @@ fun MenuScreen(viewModel: MenuViewModel = hiltViewModel()) {
     val uiStates by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
+    /*****************************************************************************************/
+    context.navigateTo(AVQP)
+    /*****************************************************************************************/
+
     MenuContent(
         uiStates = uiStates,
         updateGameModeClicked = { viewModel.updateGameModeClicked(it) },

@@ -49,6 +49,7 @@ fun AnimateY(
     targetY: Float,
     duration: Int = 1000,
     onEnd: () -> Unit = {},
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
     val animatedY by animateDpAsState(
@@ -57,7 +58,7 @@ fun AnimateY(
         finishedListener = { onEnd() }
     )
 
-    Box(modifier = Modifier.offset(y = animatedY)) { content() }
+    Box(modifier = modifier.offset(y = animatedY)) { content() }
 }
 
 @Composable
