@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmfsin.copixuelascompose.domain.models.GameMode
+import com.mmfsin.copixuelascompose.domain.models.GameMode.AVQP
 import com.mmfsin.copixuelascompose.domain.models.GameMode.Companion.getGameModes
 import com.mmfsin.copixuelascompose.presentation.core.components.MediumText
 import com.mmfsin.copixuelascompose.presentation.core.components.MenuToolbar
@@ -43,24 +44,35 @@ fun MenuScreenPV() {
         uiStates = MenuStates(
             gameModes = getGameModes()
         ),
-        {}
+        {}, {}
         )
 }
 
 @Composable
-fun MenuScreen(viewModel: MenuViewModel = hiltViewModel()) {
+fun MenuScreen(
+    viewModel: MenuViewModel = hiltViewModel(),
+    navigateToAVQP: () -> Unit,
+) {
     val uiStates by viewModel.uiState.collectAsStateWithLifecycle()
 
     MenuContent(
         uiStates = uiStates,
-        updateGameModeClicked = { viewModel.updateGameModeClicked(it) }
+        updateGameModeClicked = { viewModel.updateGameModeClicked(it) },
+        navigateToGameMode = { mode ->
+            when (mode) {
+                AVQP -> navigateToAVQP()
+                else -> {}
+            }
+            viewModel.updateGameModeClicked(null)
+        }
     )
 }
 
 @Composable
 fun MenuContent(
     uiStates: MenuStates,
-    updateGameModeClicked: (GameMode?) -> Unit
+    updateGameModeClicked: (GameMode?) -> Unit,
+    navigateToGameMode: (GameMode) -> Unit,
     ) {
     Scaffold(
         topBar = { MenuToolbar(uiStates.randomQuote) }
@@ -87,7 +99,7 @@ fun MenuContent(
         InstructionsDialog(
             gameMode = uiStates.gameModeClicked,
             dismiss = { updateGameModeClicked(null) },
-            play = {}
+            play = { navigateToGameMode(uiStates.gameModeClicked) }
         )
     }
 }

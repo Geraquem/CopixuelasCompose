@@ -2,33 +2,26 @@
 
 package com.mmfsin.copixuelascompose.presentation.core.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mmfsin.copixuelascompose.R
-import com.mmfsin.copixuelascompose.presentation.core.theme.BackgroundBlack
-import com.mmfsin.copixuelascompose.presentation.core.theme.BackgroundBlackSoft
+import com.mmfsin.copixuelascompose.domain.models.GameMode
 import com.mmfsin.copixuelascompose.presentation.core.theme.Black
 import com.mmfsin.copixuelascompose.presentation.core.theme.GreenMedium
 import com.mmfsin.copixuelascompose.presentation.core.theme.White
@@ -41,7 +34,7 @@ fun CustomToolbarPV() {
     Column {
         MenuToolbar(R.string.error_btn)
         SpacerSmall()
-        CustomToolbar({}, {}, {}, {})
+        CustomToolbar(gameMode = GameMode.AVQP, {}, {})
     }
 }
 
@@ -67,6 +60,7 @@ fun MenuToolbar(randomText: Int) {
                     text = randomText,
                     allCaps = true,
                     fontFamily = avqp_font,
+                    gravity = TextAlign.Center
                 )
             }
         },
@@ -76,29 +70,37 @@ fun MenuToolbar(randomText: Int) {
 
 @Composable
 fun CustomToolbar(
+    gameMode: GameMode,
     goBack: () -> Unit,
-    openInGallery: () -> Unit,
-    seeStats: () -> Unit,
-    deleteImage: () -> Unit,
+    openInstructions: () -> Unit,
 ) {
-    var expanded by remember { mutableStateOf(false) }
-
     TopAppBar(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(
-                    onClick = { goBack() },
-                    modifier = Modifier.background(BackgroundBlackSoft, CircleShape)
-                ) {
+                IconButton(onClick = { goBack() }) {
                     Icon(
                         painterResource(R.drawable.ic_arrow_back), null,
                         tint = White
                     )
                 }
+                SpacerSmall(horizontal = true)
+                BigText(
+                    text = gameMode.title,
+                    fontFamily = gameMode.font,
+                    allCaps = true,
+                    color = White
+                )
 
                 Spacer(Modifier.weight(1f))
+
+                IconButton(onClick = { goBack() }) {
+                    Icon(
+                        painterResource(R.drawable.ic_question), null,
+                        tint = White
+                    )
+                }
             }
         },
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = BackgroundBlack),
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = gameMode.colorDark),
     )
 }

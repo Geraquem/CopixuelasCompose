@@ -25,4 +25,22 @@
     <string name="mode_maletin">El maletín</string>
     <string name="mode_mimica">Mímica</string>
 
+    <!-- INSTRUCTIONS -->
+    <string name="instr_how_to_play">¿Cómo se juega?</string>
+    <string name="instr_button_cancel">Cancelar</string>
+    <string name="instr_button_play">Jugar</string>
+
+    <string name="instr_avqp_1">Esto es muy fácil.</string>
+    <string name="instr_avqp_2">Cada vez le toca a una persona.</string>
+    <string name="instr_avqp_3">Pulsa la pantalla y haz lo que dice el móvil.</string>
+    <string name="instr_avqp_4">Las &lt;b&gt;REGLAS&lt;/b&gt; se mantienen durante todo el juego.</string>
+    <string name="instr_avqp_5">Las &lt;b&gt;RONDAS&lt;/b&gt; duran hasta que te vuelva a tocar jugar.</string>
+
+    <string name="instr_moneda">Alguien lee la pregunta <b>en silencio</b>.\n\nDespués pulsa el botón <b>continuar</b> y le da el móvil a quien encaje con la pregunta.\nEsa persona gira la moneda:\n\nSi sale <b>CARA</b> nunca se sabrá cuál era la pregunta\n\nSi sale <b>CRUZ</b> se revela la pregunta</string>
+    <string name="instr_pointing">Leed la pregunta en voz alta.\n\nA la de tres, todo el mundo señala a alguien.\n\n<b>Si te señalan, bebes</b>.\n\nNo vale señalarse a uno mismo ni señalar a tu pareja.</string>
+    <string name="instr_qprefieres"><b>Debate</b> con el grupo e intenta convencer de tu elección al resto.\n\nA la de tres, <b>votáis</b>.\n\nLa minoría tiene castigo.</string>
+    <string name="instr_botella">Poned el móvil en el centro de la mesa.\n\nDespués girad la botella <b>dos veces</b>.\n\nLas dos personas a las que apunte la botella tendrán que <b>besarse</b>.</string>
+    <string name="instr_maletin">Una persona pone el dinero en un maletín <b>sin que nadie le vea</b>.\n\nDespués los cierra y le dice al resto dónde ha guardado el dinero <b><u>pudiendo mentir</u></b>.\n\nSi se acierta dónde está guardado el dinero, <b>ganáis</b>.\n\nSi se falla, hay castigo.</string>
+    <string name="instr_mimica">Mantén pulsado la tarjeta para leer la frase.\n\nDespués pulsa el botón <b>empezar</b> y representa mediante mímica, <b>sin hablar ni hacer ruidos</b>, la frase que has leído.\n\nTienes <b>un minuto</b>, si el resto de personas adivinan la frase antes de que se acabe el tiempo, ganáis.\n\nSi falláis, todo el mundo recibe un castigo.</string>
+
 </resources>
