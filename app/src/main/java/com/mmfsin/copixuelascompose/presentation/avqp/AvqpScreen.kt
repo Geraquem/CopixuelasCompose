@@ -1,5 +1,6 @@
 package com.mmfsin.copixuelascompose.presentation.avqp
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,15 +22,13 @@ fun AvqpScreenPV() {
 }
 
 @Composable
-fun AvqpScreen(
-    viewModel: AvqpViewModel = hiltViewModel(),
-    goBack: () -> Unit
-) {
+fun AvqpScreen(viewModel: AvqpViewModel = hiltViewModel()) {
     val uiStates by viewModel.uiState.collectAsStateWithLifecycle()
+    val activity = LocalActivity.current
 
     AvqpContent(
         uiStates = uiStates,
-        goBack = goBack
+        goBack = { activity?.finish() }
     )
 }
 
@@ -46,5 +45,7 @@ fun AvqpContent(
                 openInstructions = {}
             )
         }
-    ) { }
+    ) { innerPadding ->
+
+    }
 }

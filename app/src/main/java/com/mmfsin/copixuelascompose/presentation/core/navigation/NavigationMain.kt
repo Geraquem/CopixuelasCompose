@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.mmfsin.copixuelascompose.presentation.avqp.AvqpScreen
 import com.mmfsin.copixuelascompose.presentation.menu.MenuScreen
 
 @Composable
@@ -21,16 +20,6 @@ fun NavigationMain() {
         popEnterTransition = { EnterTransition.None },
         popExitTransition = { ExitTransition.None }
     ) {
-        composable<Menu> {
-            MenuScreen(
-                navigateToAVQP = { navController.navigate(Avqp) }
-            )
-        }
-
-        composable<Avqp> {
-            AvqpScreen(
-                goBack = { navController.popBackStack() }
-            )
-        }
+        composable<Menu> { MenuScreen() }
     }
 }

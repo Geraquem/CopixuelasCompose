@@ -93,7 +93,7 @@ fun CustomToolbar(
 
                 Spacer(Modifier.weight(1f))
 
-                IconButton(onClick = { goBack() }) {
+                IconButton(onClick = { openInstructions() }) {
                     Icon(
                         painterResource(R.drawable.ic_question), null,
                         tint = White

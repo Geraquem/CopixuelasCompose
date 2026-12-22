@@ -1,5 +1,6 @@
 package com.mmfsin.copixuelascompose.presentation.menu
 
+import android.content.Context
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -36,6 +38,8 @@ import com.mmfsin.copixuelascompose.presentation.core.theme.GreenLight
 import com.mmfsin.copixuelascompose.presentation.core.theme.White
 import com.mmfsin.copixuelascompose.presentation.core.theme.avqp_font
 import com.mmfsin.copixuelascompose.presentation.menu.components.InstructionsDialog
+import com.mmfsin.copixuelascompose.utils.NAV_AVQP
+import com.mmfsin.copixuelascompose.utils.openBedRockActivity
 
 @Preview
 @Composable
@@ -49,20 +53,15 @@ fun MenuScreenPV() {
 }
 
 @Composable
-fun MenuScreen(
-    viewModel: MenuViewModel = hiltViewModel(),
-    navigateToAVQP: () -> Unit,
-) {
+fun MenuScreen(viewModel: MenuViewModel = hiltViewModel()) {
     val uiStates by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     MenuContent(
         uiStates = uiStates,
         updateGameModeClicked = { viewModel.updateGameModeClicked(it) },
         navigateToGameMode = { mode ->
-            when (mode) {
-                AVQP -> navigateToAVQP()
-                else -> {}
-            }
+            context.navigateTo(mode)
             viewModel.updateGameModeClicked(null)
         }
     )
@@ -134,4 +133,12 @@ fun GameModeItem(
             fontFamily = avqp_font
         )
     }
+}
+
+private fun Context.navigateTo(mode: GameMode) {
+    val navGraph = when (mode) {
+        AVQP -> NAV_AVQP
+        else -> ""
+    }
+    openBedRockActivity(navGraph)
 }
