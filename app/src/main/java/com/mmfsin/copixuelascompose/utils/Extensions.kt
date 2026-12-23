@@ -1,14 +1,19 @@
+@file:OptIn(ExperimentalFoundationStyleApi::class)
+
 package com.mmfsin.copixuelascompose.utils
 
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
+import androidx.compose.foundation.style.graphicsLayer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -17,6 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.mmfsin.copixuelascompose.domain.models.CoinResult
+import com.mmfsin.copixuelascompose.domain.models.CoinResult.CARA
+import com.mmfsin.copixuelascompose.domain.models.CoinResult.CRUZ
 import com.mmfsin.copixuelascompose.presentation.BedRockActivity
 import kotlin.math.roundToInt
 
@@ -104,5 +112,48 @@ fun Modifier.shakeItem(shake: Boolean): Modifier {
 
     return this.offset {
         IntOffset(offsetX.value.roundToInt(), 0)
+    }
+}
+
+@Composable
+fun FlipCoin(
+    trigger: Boolean,
+    action: (CoinResult) -> Unit,
+    content: @Composable () -> Unit
+) {
+    val rotationY = remember { Animatable(0f) }
+
+    val duration = (2000..4000).random()
+
+    LaunchedEffect(trigger) {
+        if (trigger) {
+            rotationY.animateTo(
+                targetValue = rotationY.value + 5040f,
+                animationSpec = tween(
+                    durationMillis = duration,
+                    easing = LinearEasing
+                )
+            )
+
+            val result = try {
+                val time = System.currentTimeMillis().toString()
+                val last = time.last().digitToInt()
+                if (last in 0..4) CRUZ else CARA
+
+            } catch (e: Exception) {
+                val rand = (1..12).random()
+                if (rand in 1..7) CRUZ else CARA
+            }
+            action(result)
+        }
+    }
+
+    Box(
+        modifier = Modifier.graphicsLayer {
+            this.rotationY = rotationY.value
+            cameraDistance = 12f * density
+        }
+    ) {
+        content()
     }
 }

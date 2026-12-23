@@ -3,6 +3,8 @@ package com.mmfsin.copixuelascompose.presentation.coin.coin
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -21,8 +24,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mmfsin.copixuelascompose.R
+import com.mmfsin.copixuelascompose.domain.models.CoinResult
 import com.mmfsin.copixuelascompose.domain.models.GameMode
+import com.mmfsin.copixuelascompose.presentation.coin.coin.components.CoinResultSheet
 import com.mmfsin.copixuelascompose.presentation.core.components.BigText
 import com.mmfsin.copixuelascompose.presentation.core.components.CustomToolbar
 import com.mmfsin.copixuelascompose.presentation.core.components.SpacerCustom
@@ -33,15 +37,16 @@ import com.mmfsin.copixuelascompose.presentation.core.theme.coinColor
 import com.mmfsin.copixuelascompose.presentation.core.theme.coinColorDark
 import com.mmfsin.copixuelascompose.presentation.core.theme.moneda_font
 import com.mmfsin.copixuelascompose.presentation.menu.components.InstructionsDialog
+import com.mmfsin.copixuelascompose.utils.FlipCoin
 
 @Preview
 @Composable
 fun CoinScreenPV() {
     CoinContent(
         uiStates = CoinStates(
-            actualData = "Quién es más guarro",
         ),
-        {}, {}, {}
+        {}, {}, {}, {},
+        {}
     )
 }
 
@@ -54,7 +59,9 @@ fun CoinScreen(viewModel: CoinViewModel = hiltViewModel()) {
         uiStates = uiStates,
         goBack = { activity?.finish() },
         updateShowInstructions = { viewModel.openInstructions(it) },
-        onCardClick = { viewModel.onCardClick() }
+        flipCoin = { viewModel.flipCoin() },
+        updateCoinResult = { viewModel.updateCoinResult(it) },
+        showResultSheet = { viewModel.showResultSheet(it) },
     )
 }
 
@@ -63,7 +70,9 @@ fun CoinContent(
     uiStates: CoinStates,
     goBack: () -> Unit,
     updateShowInstructions: (Boolean) -> Unit,
-    onCardClick: () -> Unit
+    flipCoin: () -> Unit,
+    updateCoinResult: (CoinResult) -> Unit,
+    showResultSheet: (Boolean) -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -86,7 +95,7 @@ fun CoinContent(
         ) {
 
             BigText(
-                text = R.string.coin_spin,
+                text = uiStates.topText,
                 color = White,
                 fontSize = 30.sp,
                 allCaps = true,
@@ -95,28 +104,48 @@ fun CoinContent(
 
             SpacerCustom(38.dp)
 
-            Image(
-                painter = painterResource(R.drawable.ic_moneda),
-                null,
-                modifier = Modifier.size(220.dp)
-            )
+            FlipCoin(
+                trigger = uiStates.flipCoin > 0,
+                action = { result -> updateCoinResult(result) }
+            ) {
+                Column(
+                    modifier = Modifier.clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = { if (uiStates.enableFlip) flipCoin() }),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Image(
+                        painter = painterResource(uiStates.coinImage),
+                        null,
+                        modifier = Modifier.size(220.dp)
+                    )
 
-            SpacerLarge()
+                    SpacerLarge()
 
-            Box(
-                modifier = Modifier
-                    .size(width = 120.dp, height = 10.dp)
-                    .drawBehind { drawOval(color = Black.copy(alpha = 0.3f)) }
+                    Box(
+                        modifier = Modifier
+                            .size(width = 120.dp, height = 10.dp)
+                            .drawBehind { drawOval(color = Black.copy(alpha = 0.3f)) }
+                    )
+                }
+            }
+        }
+
+        if (uiStates.showResultSheet) {
+            CoinResultSheet(
+                question = uiStates.actualQuestion,
+                nextQuestion = {}
             )
         }
-    }
 
-    if (uiStates.openInstructions) {
-        InstructionsDialog(
-            gameMode = GameMode.COIN,
-            showButtons = false,
-            dismiss = { updateShowInstructions(false) },
-            play = {}
-        )
+        if (uiStates.openInstructions) {
+            InstructionsDialog(
+                gameMode = GameMode.COIN,
+                showButtons = false,
+                dismiss = { updateShowInstructions(false) },
+                play = {}
+            )
+        }
     }
 }

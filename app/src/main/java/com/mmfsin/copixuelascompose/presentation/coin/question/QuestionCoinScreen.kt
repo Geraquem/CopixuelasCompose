@@ -3,8 +3,6 @@ package com.mmfsin.copixuelascompose.presentation.coin.question
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +15,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -25,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.fromHtml
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -50,16 +48,16 @@ import com.mmfsin.copixuelascompose.presentation.menu.components.InstructionsDia
 fun QuestionQuestionCoinScreenPV() {
     QuestionCoinContent(
         uiStates = QuestionCoinStates(
-            actualQuestion = "Quién es más guarro",
+            actualQuestion = R.string.coin_question_4,
         ),
-        {}, {}, {},{}
+        {}, {}, {},
     )
 }
 
 @Composable
 fun QuestionCoinScreen(
     viewModel: QuestionCoinViewModel = hiltViewModel(),
-    navigateToCoin: (String) -> Unit
+    navigateToCoin: (Int) -> Unit
 ) {
     val uiStates by viewModel.uiState.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
@@ -68,7 +66,6 @@ fun QuestionCoinScreen(
         uiStates = uiStates,
         goBack = { activity?.finish() },
         updateShowInstructions = { viewModel.openInstructions(it) },
-        onCardClick = { viewModel.onCardClick() },
         navigateToCoin = { navigateToCoin(it) }
     )
 }
@@ -78,8 +75,7 @@ fun QuestionCoinContent(
     uiStates: QuestionCoinStates,
     goBack: () -> Unit,
     updateShowInstructions: (Boolean) -> Unit,
-    onCardClick: () -> Unit,
-    navigateToCoin: (String) -> Unit
+    navigateToCoin: (Int) -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -112,10 +108,6 @@ fun QuestionCoinContent(
 
             Box(
                 modifier = Modifier.fillMaxWidth().height(250.dp)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = { onCardClick() })
                     .shadow(
                         elevation = 6.dp,
                         shape = RoundedCornerShape(12.dp)
@@ -128,8 +120,9 @@ fun QuestionCoinContent(
                     text = uiStates.actualQuestion,
                     color = White,
                     allCaps = true,
+                    gravity = TextAlign.Center,
                     fontFamily = avqp_font,
-                    modifier = Modifier.padding(horizontal = 4.dp)
+                    modifier = Modifier.fillMaxWidth().padding(16.dp)
                 )
             }
 
@@ -155,7 +148,7 @@ fun QuestionCoinContent(
             SpacerSmall()
 
             ButtonCustom(
-                onClick = { navigateToCoin("hooooliiiitaaaaaaaaaaaa") },
+                onClick = { navigateToCoin(uiStates.actualQuestion) },
                 text = R.string.coin_button_text,
                 modifier = Modifier.fillMaxWidth(),
                 color = coinColorDark,

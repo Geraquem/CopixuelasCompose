@@ -12,4 +12,4 @@ object Avqp
 object QuestionCoin
 
 @Serializable
-data class Coin(val question: String)
+data class Coin(val question: Int)
