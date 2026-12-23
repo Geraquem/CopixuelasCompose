@@ -254,5 +254,6 @@
     <string name="coin_text_button_1">Primero pulsa &lt;b&gt;continuar&lt;/b&gt;</string>
     <string name="coin_text_button_2">Luego dale el móvil a esa persona</string>
     <string name="coin_button_text">Continuar</string>
+    <string name="coin_spin">Gira la moneda</string>
 
 </resources>

@@ -1,4 +1,4 @@
-package com.mmfsin.copixuelascompose.presentation.coin
+package com.mmfsin.copixuelascompose.presentation.coin.question
 
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
@@ -47,34 +47,39 @@ import com.mmfsin.copixuelascompose.presentation.menu.components.InstructionsDia
 
 @Preview
 @Composable
-fun CoinScreenPV() {
-    CoinContent(
-        uiStates = CoinStates(
-            actualData = "Quién es más guarro",
+fun QuestionQuestionCoinScreenPV() {
+    QuestionCoinContent(
+        uiStates = QuestionCoinStates(
+            actualQuestion = "Quién es más guarro",
         ),
-        {}, {}, {}
+        {}, {}, {},{}
     )
 }
 
 @Composable
-fun CoinScreen(viewModel: CoinViewModel = hiltViewModel()) {
+fun QuestionCoinScreen(
+    viewModel: QuestionCoinViewModel = hiltViewModel(),
+    navigateToCoin: (String) -> Unit
+) {
     val uiStates by viewModel.uiState.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
 
-    CoinContent(
+    QuestionCoinContent(
         uiStates = uiStates,
         goBack = { activity?.finish() },
         updateShowInstructions = { viewModel.openInstructions(it) },
-        onCardClick = { viewModel.onCardClick() }
+        onCardClick = { viewModel.onCardClick() },
+        navigateToCoin = { navigateToCoin(it) }
     )
 }
 
 @Composable
-fun CoinContent(
-    uiStates: CoinStates,
+fun QuestionCoinContent(
+    uiStates: QuestionCoinStates,
     goBack: () -> Unit,
     updateShowInstructions: (Boolean) -> Unit,
-    onCardClick: () -> Unit
+    onCardClick: () -> Unit,
+    navigateToCoin: (String) -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -110,7 +115,7 @@ fun CoinContent(
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
-                        onClick = { if (uiStates.enableClick) onCardClick() })
+                        onClick = { onCardClick() })
                     .shadow(
                         elevation = 6.dp,
                         shape = RoundedCornerShape(12.dp)
@@ -120,7 +125,7 @@ fun CoinContent(
                 contentAlignment = Alignment.Center
             ) {
                 BigText(
-                    text = uiStates.actualData,
+                    text = uiStates.actualQuestion,
                     color = White,
                     allCaps = true,
                     fontFamily = avqp_font,
@@ -148,8 +153,9 @@ fun CoinContent(
             )
 
             SpacerSmall()
+
             ButtonCustom(
-                onClick = {},
+                onClick = { navigateToCoin("hooooliiiitaaaaaaaaaaaa") },
                 text = R.string.coin_button_text,
                 modifier = Modifier.fillMaxWidth(),
                 color = coinColorDark,

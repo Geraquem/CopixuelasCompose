@@ -6,8 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.mmfsin.copixuelascompose.presentation.avqp.AvqpScreen
-import com.mmfsin.copixuelascompose.presentation.coin.CoinScreen
+import com.mmfsin.copixuelascompose.presentation.coin.coin.CoinScreen
+import com.mmfsin.copixuelascompose.presentation.coin.question.QuestionCoinScreen
 
 @Composable
 fun NavigationCoin() {
@@ -15,12 +15,20 @@ fun NavigationCoin() {
 
     NavHost(
         navController = navController,
-        startDestination = Coin,
+        startDestination = QuestionCoin,
         enterTransition = { EnterTransition.None },
         exitTransition = { ExitTransition.None },
         popEnterTransition = { EnterTransition.None },
         popExitTransition = { ExitTransition.None }
     ) {
+        composable<QuestionCoin> {
+            QuestionCoinScreen(
+                navigateToCoin = { question ->
+                    navController.navigate(Coin(question))
+                }
+            )
+        }
+
         composable<Coin> { CoinScreen() }
     }
 }
