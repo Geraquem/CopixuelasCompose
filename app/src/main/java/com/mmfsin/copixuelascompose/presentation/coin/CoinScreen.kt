@@ -87,12 +87,13 @@ fun CoinContent(
                 )
 
                 COIN -> CoinPhase(
-                    actualQuestion = uiStates.actualQuestion,
                     topText = uiStates.topText,
                     flipCoinValue = uiStates.flipCoin,
                     coinImage = uiStates.coinImage,
+                    buttonVisible = uiStates.buttonVisible,
                     flipCoin = { flipCoin() },
                     updateCoinResult = { result -> updateCoinResult(result) },
+                    nextQuestion = { nextQuestion() }
                 )
             }
         }

@@ -72,6 +72,7 @@ fun AnimateY(
 @Composable
 fun ShowAlpha(
     visibleTrigger: Boolean,
+    modifier: Modifier = Modifier,
     duration: Int = 1000,
     onEnd: () -> Unit = {},
     content: @Composable () -> Unit
@@ -82,7 +83,7 @@ fun ShowAlpha(
         finishedListener = { if (visibleTrigger) onEnd() }
     )
 
-    Box(modifier = Modifier.alpha(alpha)) { content() }
+    Box(modifier = modifier.alpha(alpha)) { content() }
 }
 
 @Composable

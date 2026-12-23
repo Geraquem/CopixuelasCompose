@@ -80,6 +80,8 @@ class CoinViewModel @Inject constructor(
                             coinImage = R.drawable.ic_moneda_cara
                         )
                     }
+                    delay(500.milliseconds)
+                    _uiState.update { it.copy(buttonVisible = true) }
                 }
 
                 CRUZ -> {
@@ -105,7 +107,8 @@ class CoinViewModel @Inject constructor(
                 it.copy(
                     flipCoin = 0,
                     topText = R.string.coin_spin,
-                    coinImage = R.drawable.ic_moneda
+                    coinImage = R.drawable.ic_moneda,
+                    buttonVisible = false,
                 )
             }
         }

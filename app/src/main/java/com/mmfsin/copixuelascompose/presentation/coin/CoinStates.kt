@@ -8,6 +8,7 @@ data class CoinStates(
     val openInstructions: Boolean = false,
 
     val showResultSheet: Boolean = false,
+    val buttonVisible: Boolean = false,
 
     val position: Int = -1,
     val questions: List<Int> = emptyList(),
