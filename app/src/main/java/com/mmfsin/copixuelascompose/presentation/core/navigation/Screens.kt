@@ -9,7 +9,4 @@ object Menu
 object Avqp
 
 @Serializable
-object QuestionCoin
-
-@Serializable
-data class Coin(val question: Int)
+object Coin

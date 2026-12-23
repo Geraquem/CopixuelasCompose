@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.mmfsin.copixuelascompose.presentation.coin.coin.components
+package com.mmfsin.copixuelascompose.presentation.coin.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
