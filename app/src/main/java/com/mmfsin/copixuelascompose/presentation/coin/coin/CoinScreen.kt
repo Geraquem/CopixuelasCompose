@@ -1,6 +1,5 @@
 package com.mmfsin.copixuelascompose.presentation.coin.coin
 
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -51,17 +50,22 @@ fun CoinScreenPV() {
 }
 
 @Composable
-fun CoinScreen(viewModel: CoinViewModel = hiltViewModel()) {
+fun CoinScreen(
+    viewModel: CoinViewModel = hiltViewModel(),
+    goBack: () -> Unit
+) {
     val uiStates by viewModel.uiState.collectAsStateWithLifecycle()
-    val activity = LocalActivity.current
 
     CoinContent(
         uiStates = uiStates,
-        goBack = { activity?.finish() },
+        goBack = { goBack() },
         updateShowInstructions = { viewModel.openInstructions(it) },
         flipCoin = { viewModel.flipCoin() },
         updateCoinResult = { viewModel.updateCoinResult(it) },
-        showResultSheet = { viewModel.showResultSheet(it) },
+        nextQuestion = {
+            viewModel.showResultSheet(false)
+            goBack()
+        },
     )
 }
 
@@ -72,7 +76,7 @@ fun CoinContent(
     updateShowInstructions: (Boolean) -> Unit,
     flipCoin: () -> Unit,
     updateCoinResult: (CoinResult) -> Unit,
-    showResultSheet: (Boolean) -> Unit,
+    nextQuestion: () -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -135,7 +139,7 @@ fun CoinContent(
         if (uiStates.showResultSheet) {
             CoinResultSheet(
                 question = uiStates.actualQuestion,
-                nextQuestion = {}
+                nextQuestion = { nextQuestion() }
             )
         }
 

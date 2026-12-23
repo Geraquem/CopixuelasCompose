@@ -71,5 +71,7 @@ class CoinViewModel @Inject constructor(
         }
     }
 
+    fun nextQuestion(){
 
+    }
 }

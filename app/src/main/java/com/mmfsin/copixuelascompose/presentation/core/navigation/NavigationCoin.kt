@@ -29,6 +29,8 @@ fun NavigationCoin() {
             )
         }
 
-        composable<Coin> { CoinScreen() }
+        composable<Coin> {
+            CoinScreen(goBack = { navController.popBackStack() })
+        }
     }
 }

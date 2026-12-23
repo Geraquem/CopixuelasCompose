@@ -24,7 +24,7 @@ class QuestionCoinViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         questions = data,
-                        actualQuestion = data[10]
+                        actualQuestion = data[(1..100).random()]
                     )
                 }
             },
