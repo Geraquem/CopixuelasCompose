@@ -110,7 +110,7 @@ fun AvqpContent(
                     modifier = Modifier.fillMaxSize()
                         .padding(horizontal = 44.dp)
                         .padding(top = 24.dp)
-                        .border(1.dp, White, RoundedCornerShape(12.dp))
+                        .border(2.dp, White, RoundedCornerShape(12.dp))
                         .background(avqpColor, RoundedCornerShape(12.dp)),
                     contentAlignment = Alignment.Center
                 ) {
@@ -135,7 +135,7 @@ fun AvqpContent(
                                 elevation = 6.dp,
                                 shape = RoundedCornerShape(12.dp)
                             )
-                            .border(1.dp, White, RoundedCornerShape(12.dp))
+                            .border(2.dp, White, RoundedCornerShape(12.dp))
                             .background(avqpColor, RoundedCornerShape(12.dp)),
                         contentAlignment = Alignment.Center
                     ) {

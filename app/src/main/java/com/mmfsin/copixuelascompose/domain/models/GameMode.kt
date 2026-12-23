@@ -53,7 +53,7 @@ enum class GameMode(
         title = R.string.mode_pointing,
         color = pointingColor,
         colorDark = pointingColorDark,
-        font = FontFamily.SansSerif
+        font = avqp_font
     ),
     RATHER(
         id = 3,
