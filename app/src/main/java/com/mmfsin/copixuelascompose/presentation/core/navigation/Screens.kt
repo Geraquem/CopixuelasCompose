@@ -10,3 +10,18 @@ object Avqp
 
 @Serializable
 object Coin
+
+@Serializable
+object Pointing
+
+@Serializable
+object Rather
+
+@Serializable
+object Bottle
+
+@Serializable
+object Mimic
+
+@Serializable
+object Suitcase

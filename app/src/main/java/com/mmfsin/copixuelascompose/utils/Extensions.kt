@@ -161,3 +161,40 @@ fun FlipCoin(
         content()
     }
 }
+
+@Composable
+fun SpinTheBottle(
+    trigger: Int,
+    modifier: Modifier = Modifier,
+    spins: Float,
+    duration: Long,
+    lastRotation: Float,
+    onEnd: () -> Unit,
+    content: @Composable () -> Unit
+) {
+    val rotation = remember { Animatable(lastRotation) }
+
+    LaunchedEffect(trigger) {
+        if (trigger > 0) {
+            rotation.snapTo(lastRotation)
+
+            rotation.animateTo(
+                targetValue = spins,
+                animationSpec = tween(
+                    durationMillis = duration.toInt(),
+                    easing = LinearEasing
+                )
+            )
+
+            onEnd()
+        }
+    }
+
+    Box(
+        modifier = modifier.graphicsLayer {
+            rotationZ = rotation.value
+        }
+    ) {
+        content()
+    }
+}

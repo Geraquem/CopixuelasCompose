@@ -370,4 +370,7 @@
     <string name="coin_question_107">¿A quién crees que le mide más de 20cm?</string>
     <string name="coin_question_108">¿Quién es el que tiene menos responsabilidad afectiva?</string>
 
+    <!-- BOTTLE -->
+    <string name="bottle_spin">Girar</string>
+
 </resources>

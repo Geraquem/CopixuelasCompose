@@ -70,7 +70,7 @@ fun MenuScreen(viewModel: MenuViewModel = hiltViewModel()) {
     val context = LocalContext.current
 
     /*****************************************************************************************/
-    context.navigateTo(COIN)
+    context.navigateTo(BOTTLE)
     /*****************************************************************************************/
 
     MenuContent(

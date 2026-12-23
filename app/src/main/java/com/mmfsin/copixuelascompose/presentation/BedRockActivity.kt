@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.mmfsin.copixuelascompose.presentation.core.components.setStatusBarIconsWhite
 import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationAvqp
+import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationBottle
 import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationCoin
 import com.mmfsin.copixuelascompose.utils.BEDROCK_BOOL_ARGS
 import com.mmfsin.copixuelascompose.utils.BEDROCK_NAV_GRAPH
@@ -38,7 +39,7 @@ class BedRockActivity : ComponentActivity() {
                     NAV_COIN -> NavigationCoin()
                     NAV_POINTING -> {}
                     NAV_RATHER -> {}
-                    NAV_BOTTLE -> {}
+                    NAV_BOTTLE -> NavigationBottle()
                     NAV_MIMIC -> {}
                     NAV_SUITCASE -> {}
                     else -> finish()
