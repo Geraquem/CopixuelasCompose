@@ -123,17 +123,20 @@ fun FlipCoin(
 ) {
     val rotationY = remember { Animatable(0f) }
 
-    val duration = (2000..4000).random()
-
     LaunchedEffect(trigger) {
         if (trigger) {
-            rotationY.animateTo(
-                targetValue = rotationY.value + 5040f,
-                animationSpec = tween(
-                    durationMillis = duration,
-                    easing = LinearEasing
+            val duration = (2000..3500).random()
+            val startTime = System.currentTimeMillis()
+
+            while (System.currentTimeMillis() - startTime < duration) {
+                rotationY.animateTo(
+                    targetValue = rotationY.value + 360f,
+                    animationSpec = tween(
+                        durationMillis = 250,
+                        easing = LinearEasing
+                    )
                 )
-            )
+            }
 
             val result = try {
                 val time = System.currentTimeMillis().toString()

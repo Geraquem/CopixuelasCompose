@@ -113,5 +113,5 @@ class GetCoinDataUseCase @Inject constructor() {
         R.string.coin_question_106,
         R.string.coin_question_107,
         R.string.coin_question_108
-    )
+    ).shuffled()
 }

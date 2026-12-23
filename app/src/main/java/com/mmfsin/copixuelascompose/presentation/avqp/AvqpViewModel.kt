@@ -43,7 +43,7 @@ class AvqpViewModel @Inject constructor(
             _uiState.update {
                 it.copy(
                     enableClick = false,
-                    position = states.position.inc(),
+                    position = newPos,
                     positionCard = 500f
                 )
             }

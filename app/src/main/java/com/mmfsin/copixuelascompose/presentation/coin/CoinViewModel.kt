@@ -50,12 +50,24 @@ class CoinViewModel @Inject constructor(
                     actualQuestion = states.questions[0]
                 )
             }
-        } else _uiState.update { it.copy(actualQuestion = states.questions[newPos]) }
+        } else {
+            _uiState.update {
+                it.copy(
+                    position = newPos,
+                    actualQuestion = states.questions[newPos]
+                )
+            }
+        }
     }
 
     fun flipCoin() {
         val states = uiState.value
-        _uiState.update { it.copy(flipCoin = states.flipCoin.inc()) }
+        _uiState.update {
+            it.copy(
+                flipCoin = states.flipCoin.inc(),
+                topText = R.string.empty
+            )
+        }
     }
 
     fun updateCoinResult(result: CoinResult) {
@@ -77,11 +89,10 @@ class CoinViewModel @Inject constructor(
                             coinImage = R.drawable.ic_moneda_cruz
                         )
                     }
+                    delay(500.milliseconds)
+                    showResultSheet(true)
                 }
             }
-
-            delay(100.milliseconds)
-            showResultSheet(true)
         }
     }
 
