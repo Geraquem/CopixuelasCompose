@@ -23,10 +23,11 @@ class BottleViewModel @Inject constructor(
         }
     }
 
-    fun onEndSpin() {
+    fun onEndSpin(spins: Float) {
         _uiState.update {
             it.copy(
                 trigger = 0,
+                lastRotation = spins,
                 buttonEnabled = true,
                 buttonVisible = true
             )

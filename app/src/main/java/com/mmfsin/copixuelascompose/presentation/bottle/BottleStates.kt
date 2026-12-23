@@ -6,5 +6,7 @@ data class BottleStates(
     val buttonVisible: Boolean = true,
     val buttonEnabled: Boolean = true,
 
-    val trigger: Int = 0
+    val trigger: Int = 0,
+
+    val lastRotation: Float = 0f,
 )

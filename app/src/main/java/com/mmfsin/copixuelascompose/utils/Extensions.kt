@@ -5,6 +5,7 @@ package com.mmfsin.copixuelascompose.utils
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -169,7 +170,7 @@ fun SpinTheBottle(
     spins: Float,
     duration: Long,
     lastRotation: Float,
-    onEnd: () -> Unit,
+    onEnd: (Float) -> Unit,
     content: @Composable () -> Unit
 ) {
     val rotation = remember { Animatable(lastRotation) }
@@ -182,11 +183,10 @@ fun SpinTheBottle(
                 targetValue = spins,
                 animationSpec = tween(
                     durationMillis = duration.toInt(),
-                    easing = LinearEasing
+                    easing = FastOutSlowInEasing
                 )
             )
-
-            onEnd()
+            onEnd(spins)
         }
     }
 

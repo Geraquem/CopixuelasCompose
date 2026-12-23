@@ -50,7 +50,7 @@ fun BottleScreen(viewModel: BottleViewModel = hiltViewModel()) {
         goBack = { activity?.finish() },
         updateShowInstructions = { viewModel.openInstructions(it) },
         spinBottle = { viewModel.spinBottle() },
-        onEndSpin = { viewModel.onEndSpin() },
+        onEndSpin = { viewModel.onEndSpin(it) },
     )
 }
 
@@ -60,7 +60,7 @@ fun BottleContent(
     goBack: () -> Unit,
     updateShowInstructions: (Boolean) -> Unit,
     spinBottle: () -> Unit,
-    onEndSpin: () -> Unit,
+    onEndSpin: (Float) -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -81,10 +81,10 @@ fun BottleContent(
             SpinTheBottle(
                 trigger = uiStates.trigger,
                 modifier = Modifier.align(Alignment.Center),
-                spins = 1800f,
-                duration = 3000L,
-                lastRotation = 0f,
-                onEnd = { onEndSpin() }
+                spins = (2880..9000).random().toFloat(),
+                duration = (2000..5000).random().toLong(),
+                lastRotation = uiStates.lastRotation,
+                onEnd = { spins-> onEndSpin(spins) }
             ) {
                 Image(
                     painter = painterResource(R.drawable.ic_botella),
