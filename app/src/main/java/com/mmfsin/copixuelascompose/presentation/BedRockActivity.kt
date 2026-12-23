@@ -9,6 +9,7 @@ import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationAvqp
 import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationBottle
 import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationCoin
 import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationPointing
+import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationRather
 import com.mmfsin.copixuelascompose.utils.BEDROCK_BOOL_ARGS
 import com.mmfsin.copixuelascompose.utils.BEDROCK_NAV_GRAPH
 import com.mmfsin.copixuelascompose.utils.BEDROCK_STR_ARGS
@@ -39,7 +40,7 @@ class BedRockActivity : ComponentActivity() {
                     NAV_AVQP -> NavigationAvqp()
                     NAV_COIN -> NavigationCoin()
                     NAV_POINTING -> NavigationPointing()
-                    NAV_RATHER -> {}
+                    NAV_RATHER -> NavigationRather()
                     NAV_BOTTLE -> NavigationBottle()
                     NAV_MIMIC -> {}
                     NAV_SUITCASE -> {}
