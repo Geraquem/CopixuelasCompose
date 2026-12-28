@@ -38,13 +38,29 @@
     <string name="instr_avqp_4">Las &lt;b&gt;REGLAS&lt;/b&gt; se mantienen durante todo el juego.</string>
     <string name="instr_avqp_5">Las &lt;b&gt;RONDAS&lt;/b&gt; duran hasta que te vuelva a tocar jugar.</string>
 
-    <string name="instr_moneda">Alguien lee la pregunta <b>en silencio</b>.\n\nDespués pulsa el botón <b>continuar</b> y le da el móvil a quien encaje con la pregunta.\nEsa persona gira la moneda:\n\nSi sale <b>CARA</b> nunca se sabrá cuál era la pregunta\n\nSi sale <b>CRUZ</b> se revela la pregunta</string>
-    <string name="instr_pointing">Leed la pregunta en voz alta.\n\nA la de tres, todo el mundo señala a alguien.\n\n<b>Si te señalan, bebes</b>.\n\nNo vale señalarse a uno mismo ni señalar a tu pareja.</string>
-    <string name="instr_qprefieres"><b>Debate</b> con el grupo e intenta convencer de tu elección al resto.\n\nA la de tres, <b>votáis</b>.\n\nLa minoría tiene castigo.</string>
-    <string name="instr_botella">Poned el móvil en el centro de la mesa.\n\nDespués girad la botella <b>dos veces</b>.\n\nLas dos personas a las que apunte la botella tendrán que <b>besarse</b>.</string>
-    <string name="instr_maletin">Una persona pone el dinero en un maletín <b>sin que nadie le vea</b>.\n\nDespués los cierra y le dice al resto dónde ha guardado el dinero <b><u>pudiendo mentir</u></b>.\n\nSi se acierta dónde está guardado el dinero, <b>ganáis</b>.\n\nSi se falla, hay castigo.</string>
-    <string name="instr_mimica">Mantén pulsado la tarjeta para leer la frase.\n\nDespués pulsa el botón <b>empezar</b> y representa mediante mímica, <b>sin hablar ni hacer ruidos</b>, la frase que has leído.\n\nTienes <b>un minuto</b>, si el resto de personas adivinan la frase antes de que se acabe el tiempo, ganáis.\n\nSi falláis, todo el mundo recibe un castigo.</string>
+    <string name="instr_coin_1">Alguien lee la pregunta &lt;b&gt;en silencio&lt;/b&gt;.</string>
+    <string name="instr_coin_2">Después pulsa el botón &lt;b&gt;continuar&lt;/b&gt; y le da el móvil a quien encaje con la pregunta.</string>
+    <string name="instr_coin_3">Esa persona gira la moneda:</string>
+    <string name="instr_coin_4">Si sale &lt;b&gt;CARA&lt;/b&gt; nunca se sabrá cuál era la pregunta.</string>
+    <string name="instr_coin_5">Si sale &lt;b&gt;CRUZ&lt;/b&gt; se revela la pregunta.</string>
 
+    <string name="instr_pointing_1">Leed la pregunta en voz alta.</string>
+    <string name="instr_pointing_2">A la de tres, todo el mundo señala a alguien.</string>
+    <string name="instr_pointing_3">&lt;b&gt;Bebes tantas veces como te hayan señalado&lt;/b&gt;.</string>
+    <string name="instr_pointing_4">No vale señalarse a uno mismo.</string>
+    <string name="instr_pointing_5">No vale señalar a tu pareja.</string>
+
+    <string name="instr_rather_1">&lt;b&gt;Debate&lt;/b&gt; con el grupo e intenta convencer de tu elección al resto.</string>
+    <string name="instr_rather_2">A la de tres, &lt;b&gt;votáis&lt;/b&gt;.</string>
+    <string name="instr_rather_3">La minoría tiene castigo.</string>
+
+    <string name="instr_bottle_1">Poned el móvil en el centro de la mesa.</string>
+    <string name="instr_bottle_2">Después girad la botella &lt;b&gt;dos veces&lt;/b&gt;.</string>
+    <string name="instr_bottle_3">Las dos personas a las que apunte la botella tendrán que &lt;b&gt;darse un besito en los morritos&lt;/b&gt;.</string>
+
+    <string name="instr_mimic_1">Mantén pulsado la tarjeta para leer la frase.\n\nDespués pulsa el botón &lt;b&gt;empezar&lt;/b&gt; y representa mediante mímica, &lt;b&gt;sin hablar ni hacer ruidos&lt;/b&gt;, la frase que has leído.\n\nTienes &lt;b&gt;un minuto&lt;/b&gt;, si el resto de personas adivinan la frase antes de que se acabe el tiempo, ganáis.\n\nSi falláis, todo el mundo recibe un castigo.</string>
+
+    <string name="instr_suitcase_1">Una persona pone el dinero en un maletín &lt;b&gt;sin que nadie le vea&lt;/b&gt;.\n\nDespués los cierra y le dice al resto dónde ha guardado el dinero &lt;b&gt;<u>pudiendo mentir</u>&lt;/b&gt;.\n\nSi se acierta dónde está guardado el dinero, &lt;b&gt;ganáis&lt;/b&gt;.\n\nSi se falla, hay castigo.</string>
 
     <!-- AVQP DATA -->
     <string name="avqp_initial_1">Cada vez le toca a una persona distinta.</string>

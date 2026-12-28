@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -24,6 +26,13 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.mmfsin.copixuelascompose.R
 import com.mmfsin.copixuelascompose.domain.models.GameMode
+import com.mmfsin.copixuelascompose.domain.models.GameMode.AVQP
+import com.mmfsin.copixuelascompose.domain.models.GameMode.BOTTLE
+import com.mmfsin.copixuelascompose.domain.models.GameMode.COIN
+import com.mmfsin.copixuelascompose.domain.models.GameMode.MIMIC
+import com.mmfsin.copixuelascompose.domain.models.GameMode.POINTING
+import com.mmfsin.copixuelascompose.domain.models.GameMode.RATHER
+import com.mmfsin.copixuelascompose.domain.models.GameMode.SUITCASE
 import com.mmfsin.copixuelascompose.presentation.core.components.BigText
 import com.mmfsin.copixuelascompose.presentation.core.components.ButtonCustom
 import com.mmfsin.copixuelascompose.presentation.core.components.MediumText
@@ -31,6 +40,7 @@ import com.mmfsin.copixuelascompose.presentation.core.components.SpacerCustom
 import com.mmfsin.copixuelascompose.presentation.core.components.SpacerLarge
 import com.mmfsin.copixuelascompose.presentation.core.components.SpacerMedium
 import com.mmfsin.copixuelascompose.presentation.core.components.SpacerSmall
+import com.mmfsin.copixuelascompose.presentation.core.theme.Black
 import com.mmfsin.copixuelascompose.presentation.core.theme.GrayLight
 import com.mmfsin.copixuelascompose.presentation.core.theme.GrayMedium
 import com.mmfsin.copixuelascompose.presentation.core.theme.avqp_font
@@ -39,8 +49,8 @@ import com.mmfsin.copixuelascompose.presentation.core.theme.avqp_font
 @Composable
 fun InstructionsDialogPV() {
     DialogContent(
-        GameMode.AVQP,
-        showButtons = false,
+        BOTTLE,
+        showButtons = true,
         {}, {}
     )
 }
@@ -89,30 +99,84 @@ fun DialogContent(
         ) {
 
             when (gameMode) {
-                GameMode.AVQP -> {
+                AVQP -> {
                     BigText(text = R.string.instr_avqp_1)
+
                     SpacerMedium()
+
                     BigText(
                         text = R.string.instr_avqp_2,
                         fontWeight = FontWeight.SemiBold,
                     )
+
                     SpacerMedium()
                     BigText(text = R.string.instr_avqp_3)
                     SpacerLarge()
-                    Text(
-                        text = AnnotatedString.fromHtml(stringResource(R.string.instr_avqp_4)),
-                        fontSize = 22.sp,
-                        fontFamily = FontFamily.SansSerif
-                    )
+
+                    InstText(R.string.instr_avqp_4)
                     SpacerMedium()
-                    Text(
-                        text = AnnotatedString.fromHtml(stringResource(R.string.instr_avqp_5)),
-                        fontSize = 22.sp,
-                        fontFamily = FontFamily.SansSerif
-                    )
+                    InstText(R.string.instr_avqp_5)
                 }
 
-                else -> {}
+                COIN -> {
+                    InstText(R.string.instr_coin_1)
+                    SpacerMedium()
+                    InstText(R.string.instr_coin_2)
+                    SpacerLarge()
+                    InstText(R.string.instr_coin_3)
+                    SpacerMedium()
+                    Row(verticalAlignment = Alignment.Top) {
+                        Box(Modifier.padding(top = 8.dp).size(10.dp).background(Black, CircleShape))
+                        SpacerSmall(horizontal = true)
+                        InstText(R.string.instr_coin_4)
+                    }
+                    SpacerSmall()
+                    Row(verticalAlignment = Alignment.Top) {
+                        Box(Modifier.padding(top = 8.dp).size(10.dp).background(Black, CircleShape))
+                        SpacerSmall(horizontal = true)
+                        InstText(R.string.instr_coin_5)
+                    }
+                }
+
+                POINTING -> {
+                    BigText(text = R.string.instr_pointing_1)
+                    SpacerMedium()
+                    BigText(text = R.string.instr_pointing_2)
+                    SpacerMedium()
+                    InstText(text = R.string.instr_pointing_3)
+                    SpacerLarge()
+                    Row(verticalAlignment = Alignment.Top) {
+                        Box(Modifier.padding(top = 8.dp).size(10.dp).background(Black, CircleShape))
+                        SpacerSmall(horizontal = true)
+                        InstText(R.string.instr_pointing_4)
+                    }
+                    SpacerSmall()
+                    Row(verticalAlignment = Alignment.Top) {
+                        Box(Modifier.padding(top = 8.dp).size(10.dp).background(Black, CircleShape))
+                        SpacerSmall(horizontal = true)
+                        InstText(R.string.instr_pointing_5)
+                    }
+                }
+
+                RATHER -> {
+                    InstText(R.string.instr_rather_1)
+                    SpacerLarge()
+                    InstText(R.string.instr_rather_2)
+                    SpacerLarge()
+                    InstText(R.string.instr_rather_3)
+                }
+
+                BOTTLE -> {
+                    InstText(R.string.instr_bottle_1)
+                    SpacerLarge()
+                    InstText(R.string.instr_bottle_2)
+                    SpacerLarge()
+                    InstText(R.string.instr_bottle_3)
+                }
+
+                MIMIC -> {}
+
+                SUITCASE -> {}
             }
 
             SpacerCustom(32.dp)
@@ -148,4 +212,13 @@ fun DialogContent(
             }
         }
     }
+}
+
+@Composable
+fun InstText(text: Int) {
+    Text(
+        text = AnnotatedString.fromHtml(stringResource(text)),
+        fontSize = 22.sp,
+        fontFamily = FontFamily.SansSerif
+    )
 }
