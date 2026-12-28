@@ -74,6 +74,7 @@ fun CustomToolbar(
     color: Color,
     goBack: () -> Unit,
     openInstructions: () -> Unit,
+    blackItems: Boolean = false,
 ) {
     TopAppBar(
         title = {
@@ -81,7 +82,7 @@ fun CustomToolbar(
                 IconButton(onClick = { goBack() }) {
                     Icon(
                         painterResource(R.drawable.ic_arrow_back), null,
-                        tint = White
+                        tint = if(blackItems) Black else White
                     )
                 }
                 SpacerSmall(horizontal = true)
@@ -89,7 +90,7 @@ fun CustomToolbar(
                     text = gameMode.title,
                     fontFamily = gameMode.font,
                     allCaps = true,
-                    color = White
+                    color = if(blackItems) Black else White
                 )
 
                 Spacer(Modifier.weight(1f))
@@ -97,7 +98,7 @@ fun CustomToolbar(
                 IconButton(onClick = { openInstructions() }) {
                     Icon(
                         painterResource(R.drawable.ic_question), null,
-                        tint = White
+                        tint = if(blackItems) Black else White
                     )
                 }
             }

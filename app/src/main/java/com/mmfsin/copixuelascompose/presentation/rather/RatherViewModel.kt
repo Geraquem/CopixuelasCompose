@@ -1,69 +1,70 @@
 package com.mmfsin.copixuelascompose.presentation.rather
 
-import androidx.lifecycle.viewModelScope
-import com.mmfsin.copixuelascompose.domain.usecases.GetAvqpDataUseCase
-import com.mmfsin.copixuelascompose.presentation.avqp.AvqpStates
+import com.mmfsin.copixuelascompose.domain.usecases.GetRatherDataUseCase
 import com.mmfsin.copixuelascompose.presentation.core.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class RatherViewModel @Inject constructor(
-    private val getAvqpDataUseCase: GetAvqpDataUseCase
+    private val getRatherDataUseCase: GetRatherDataUseCase
 ) : BaseViewModel<RatherStates>(RatherStates()) {
 
     init {
-        getAvqpData()
+        getRatherData()
     }
 
     fun openInstructions(value: Boolean) = _uiState.update { it.copy(openInstructions = value) }
 
-    private fun getAvqpData() {
+    private fun getRatherData() {
         executeUseCase(
-            { getAvqpDataUseCase() },
+            { getRatherDataUseCase() },
             { data ->
-                _uiState.update {
-                    it.copy(
-                        data = data,
-                        enableClick = true
-                    )
-                }
+                _uiState.update { it.copy(data = data) }
+                nextData()
             },
             {},
         )
     }
 
-    fun onCardClick() {
+    fun prevData() {
         val states = uiState.value
-        val newPos = states.position.inc()
-        viewModelScope.launch {
+        val prevPos = states.position.dec()
+        if (prevPos < 0) {
             _uiState.update {
                 it.copy(
-                    enableClick = false,
-                    position = newPos,
-                    positionCard = 500f
+                    position = 0,
+                    actualData = states.data[0]
                 )
             }
-            delay(200.milliseconds)
-
-            if (newPos >= states.data.size) {
-                _uiState.update {
-                    it.copy(
-                        position = 0,
-                        actualData = states.data[0]
-                    )
-                }
-            } else {
-                _uiState.update { it.copy(actualData = states.data[newPos]) }
+        } else {
+            _uiState.update {
+                it.copy(
+                    position = prevPos,
+                    actualData = states.data[prevPos]
+                )
             }
+        }
+    }
 
-            _uiState.update { it.copy(positionCard = 0f) }
-            delay(500.milliseconds)
-            _uiState.update { it.copy(enableClick = true) }
+    fun nextData() {
+        val states = uiState.value
+        val newPos = states.position.inc()
+        if (newPos >= states.data.size) {
+            _uiState.update {
+                it.copy(
+                    position = 0,
+                    actualData = states.data[0]
+                )
+            }
+        } else {
+            _uiState.update {
+                it.copy(
+                    position = newPos,
+                    actualData = states.data[newPos]
+                )
+            }
         }
     }
 }
