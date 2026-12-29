@@ -8,6 +8,7 @@ import com.mmfsin.copixuelascompose.presentation.core.components.setStatusBarIco
 import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationAvqp
 import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationBottle
 import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationCoin
+import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationMimic
 import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationPointing
 import com.mmfsin.copixuelascompose.presentation.core.navigation.NavigationRather
 import com.mmfsin.copixuelascompose.utils.BEDROCK_BOOL_ARGS
@@ -42,7 +43,7 @@ class BedRockActivity : ComponentActivity() {
                     NAV_POINTING -> NavigationPointing()
                     NAV_RATHER -> NavigationRather()
                     NAV_BOTTLE -> NavigationBottle()
-                    NAV_MIMIC -> {}
+                    NAV_MIMIC -> NavigationMimic()
                     NAV_SUITCASE -> {}
                     else -> finish()
                 }
